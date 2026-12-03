@@ -1,0 +1,351 @@
+:root {
+  color-scheme: dark;
+  --fs-brand: {{design.fsBrand}}; --fs-hero: {{design.fsHero}}; --fs-section-title: {{design.fsSectionTitle}};
+  --fs-card-title: {{design.fsCardTitle}}; --fs-card-text: {{design.fsCardText}}; --fs-card-meta: {{design.fsCardMeta}};
+  --fs-popup-title: {{design.fsPopupTitle}}; --fs-popup-text: {{design.fsPopupText}}; --fs-button: {{design.fsButton}};
+  --fs-small-print: {{design.fsSmallPrint}}; --fs-body: {{design.fsBody}};
+  --bg: {{design.bgDark}};
+  --fg: {{design.fgDark}};
+  --muted: {{design.mutedDark}};
+  --line: {{design.lineDark}};
+  --hover: {{design.hoverDark}};
+  --chip: {{design.chipDark}};
+  --cat: {{design.accentDark}};
+  --radius: {{design.cornerRadius}};
+  --heading-font: "{{design.headingFont}}", Georgia, serif;
+  --body-font: "{{design.bodyFont}}", system-ui, sans-serif;
+  --line-style: {{design.lineStyle}};
+  --line-width: {{design.lineWidth}};
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: {{design.bgLight}};
+  --fg: {{design.fgLight}};
+  --muted: {{design.mutedLight}};
+  --line: {{design.lineLight}};
+  --hover: {{design.hoverLight}};
+  --chip: {{design.chipLight}};
+  --cat: {{design.accentLight}};
+}
+/* One corner language: everything rounds by the same variable. No !important war. */
+*, *::before, *::after { box-sizing: border-box; border-radius: var(--radius); }
+html, body { margin: 0; padding: 0; }
+body { font-family: var(--body-font); }
+.font-serif, #cards h2, .strip h3, #popup-title { font-family: var(--heading-font); font-weight: 400; letter-spacing: 0.02em; }
+
+/* Shared page column: every section is centred on the SAME max-width, so nothing drifts. */
+.page-col { width: 100%; max-width: {{layout.maxWidth}}; margin-left: auto; margin-right: auto; }
+
+/* LINES — one style everywhere, from config (solid / dashed / none). */
+header, footer, #about, #cards, #contact { border-color: var(--line); }
+#site-rails { border-left: var(--line-width) var(--line-style) var(--line); border-right: var(--line-width) var(--line-style) var(--line); }
+
+/* HERO — fixed height, images cropped never stretched. */
+#cover-wrap { height: {{design.heroHeight}}; position: relative; overflow: hidden; }
+.cover-slide { position: absolute; inset: 0; background-size: cover !important; background-position: center !important; background-repeat: no-repeat !important; }
+#hero-tagline { transition: opacity 0.5s ease, transform 0.5s ease; min-height: 3.5rem; }
+
+/* STRIPS (list mode) — one clean row language. Fixed grid: title | pill, then tap | duration | price. */
+.strip-list { display: flex; flex-direction: column; gap: 0; }
+.strip { position: relative; overflow: hidden; padding: 14px 16px; transition: background .25s ease; background: var(--bg); border-bottom: var(--line-width) var(--line-style) var(--line); }
+.strip:last-child { border-bottom: none; }
+.strip.is-hidden { display: none; }
+@keyframes stripIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+.strip.is-shown { animation: stripIn .25s ease both; }
+.strip::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--cat); opacity: .6; }
+.strip:hover { background: var(--hover); }
+.strip h3 { font-size: var(--fs-card-title); line-height: 1.3; margin: 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.strip .strip-desc { font-size: var(--fs-card-text); line-height: 1.45; margin-top: 4px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--muted); }
+.strip .cat-pill { border: var(--line-width) var(--line-style) var(--line); color: var(--muted); background: transparent; font-size: 9px; padding: 3px 8px; line-height: 1.4; white-space: nowrap; flex: 0 0 auto; }
+.strip .price-chip { border: none; background: transparent; color: var(--fg); }
+.strip-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+.strip-foot { display: grid; grid-template-columns: minmax(0, 1fr) 84px 84px; align-items: center; gap: 12px; margin-top: 10px; padding-top: 10px; border-top: var(--line-width) var(--line-style) var(--line); }
+.strip-foot .strip-tap { font-size: var(--fs-card-meta); line-height: 1.4; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.strip-foot .strip-duration { font-size: var(--fs-card-meta); line-height: 1.4; text-align: center; white-space: nowrap; }
+.strip-foot .price-chip { font-size: 14px; line-height: 1.4; padding: 3px 10px; min-width: 84px; text-align: center; justify-self: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* CARDS mode — a real grid. Every card: SAME image ratio, SAME padding, SAME footer row. Nothing stretches. */
+.strip-list.is-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.strip-list.is-cards .strip { display: flex; flex-direction: column; padding: 0; border: var(--line-width) var(--line-style) var(--line); overflow: hidden; }
+.strip-list.is-cards .strip::before { display: none; }
+.strip-list.is-cards .strip-image { width: 100%; aspect-ratio: 4 / 3; background-size: cover; background-position: center; background-repeat: no-repeat; flex: 0 0 auto; }
+.strip-list.is-cards .strip-body { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 16px; flex: 1 1 auto; min-width: 0; }
+.strip-list.is-cards .strip h3, .strip-list.is-cards .strip .strip-desc { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.strip-list.is-cards .strip-foot { margin-top: auto; }
+
+/* FILTER + SEARCH — pills wrap, search never pushes pills off the row. */
+.filter-bar-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.filter-bar { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 auto; min-width: 0; }
+.filter-btn { flex: 0 0 auto; white-space: nowrap; }
+.filter-btn:not(.is-active-filter):hover { background: color-mix(in srgb, var(--cat) 16%, transparent) !important; color: var(--cat) !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cat) 45%, transparent); }
+.filter-btn.is-active-filter:hover { background: color-mix(in srgb, var(--cat) 22%, var(--fg)) !important; color: var(--bg) !important; }
+.search-wrap { margin-left: auto; flex: 0 1 220px; min-width: 160px; }
+#strip-search { background: transparent; width: 100%; } #strip-search:focus { outline: none; }
+.search-wrap:focus-within { border-color: var(--cat); box-shadow: 0 0 0 2px color-mix(in srgb, var(--cat) 25%, transparent); }
+.option-btn.is-active { background: var(--cat); color: var(--bg); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+
+/* POP-UP — image keeps its ratio, panel never overflows the screen. */
+#popup { transition: opacity .25s ease; }
+/* Title must be allowed to shrink (min-width: 0) or a long title pushes the
+   price off the edge; price never wraps. Close button is a real 40px target. */
+#popup-title { min-width: 0; overflow-wrap: break-word; font-size: var(--fs-popup-title); }
+#popup-price { flex: 0 0 auto; white-space: nowrap; }
+#popup-panel [data-close-popup] { min-width: 40px; min-height: 40px; }
+/* Image area: if the photo fails to load, the panel still shows a chip-coloured
+   block, not a transparent hole with a floating pill + close button. */
+#popup-image { background-color: var(--chip); }
+/* The contact strip at the bottom of the pop-up is the WORDS variant (5 labels).
+   At <=380px it becomes 2 columns — but it must flow ROW-wise (Instagram |
+   Facebook / Book | Price List / Gallery), not column-wise (which stacks 3
+   in the first column and 2 in the second). */
+@media (max-width: 380px) {
+  #popup .grid:has(> a.contact-link.is-words) { grid-auto-flow: row !important; }
+}
+#popup-panel { transition: opacity .25s ease, transform .25s ease; max-width: {{layout.popupMaxWidth}}; width: calc(100% - 32px); }
+#popup.is-closed { opacity: 0; pointer-events: none; visibility: hidden; }
+#popup.is-closed #popup-panel { opacity: 0; transform: translateY(10px) scale(.98); pointer-events: none; }
+#popup.is-open { opacity: 1; pointer-events: auto; visibility: visible; }
+#popup.is-open #popup-panel { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+#popup-image { width: 100%; aspect-ratio: {{layout.popupAspect}}; background-size: cover; background-position: center; background-repeat: no-repeat; }
+:focus-visible { outline: 2px solid var(--cat); outline-offset: 2px; }
+
+/* THEME TOGGLE */
+#theme-toggle { min-width: 76px; gap: 6px; padding: 0 10px; border: 1px solid var(--cat) !important; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+#theme-toggle .toggle-label { font-size: 10px; letter-spacing: .14em; }
+
+/* MOBILE — one column, duration hides instead of squashing the price. */
+@media (max-width: 639px) {
+  .strip-list.is-cards { grid-template-columns: 1fr; }
+  .strip-foot { grid-template-columns: minmax(0, 1fr) 84px; }
+  .strip-foot .strip-duration { display: none; }
+  .strip .strip-desc { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .search-wrap { margin-left: 0; width: 100%; flex-basis: 100%; }
+}
+
+/* CONTACT LINKS — the REAL wrapper is NOT .contact-links. build.py emits
+   <div class="grid grid-cols-N divide-x ..."> from link-strip.html, so the
+   rules below target that wrapper too (div.grid:has(> a.contact-link)).
+   Why the pasted row looked weird:
+   - Tailwind's grid-cols-4 + divide-x set the columns, but nothing set the
+     ROW HEIGHT or the icon size, so a 18px icon floated in a cell as wide as
+     the container (140px in a popup, 80px on a phone) with dividers far apart.
+   - .contact-link had no height, so the row height was just icon + padding.
+   Fix: the strip owns its height, the cells are exactly equal, the icon is
+   centred at a fixed size, and the divider is drawn once per seam. */
+.contact-links,
+div.grid:has(> a.contact-link) {
+  display: grid !important;
+  width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box;
+  /* Equal cells for ANY count (2, 4, 5...) — beats the Tailwind grid-cols-N
+     class on the same element, so adding/removing a link can never warp it. */
+  grid-template-columns: none !important;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+.contact-link {
+  display: grid !important; place-items: center;
+  min-width: 0; min-height: 52px; height: 52px; box-sizing: border-box;
+  padding: 0 !important; /* icon-only: no side padding to throw the centre off */
+  color: var(--muted); text-decoration: none;
+  transition: background .2s ease, color .2s ease;
+}
+.contact-link:hover { background: var(--hover); color: var(--fg); }
+/* One divider per seam, drawn by us — Tailwind's divide-x draws it too, so
+   kill the Tailwind one or the seam goes double-thick / offset. */
+.contact-links > a + a,
+div.grid:has(> a.contact-link) > a + a { border-left: var(--line-width) var(--line-style) var(--line) !important; }
+.contact-links.divide-x > :not([hidden]) ~ :not([hidden]),
+div.grid:has(> a.contact-link).divide-x > :not([hidden]) ~ :not([hidden]) { border-left-width: 0 !important; }
+/* Icon: fixed 22px square, never stretched by the cell. SVG width/height
+   attributes (18) lose to this CSS, which is what we want. */
+.contact-link-icon,
+.contact-link > svg { width: 22px !important; height: 22px !important; flex: 0 0 auto; display: block; }
+/* Word / word+icon variants keep their text layout, but share the row height. */
+.contact-link.is-words, .contact-link.is-both {
+  display: flex !important; align-items: center; justify-content: center; gap: 8px;
+  padding: 0 6px !important; font-size: 12px; font-weight: 500;
+}
+.contact-link.is-words .contact-link-label, .contact-link.is-both .contact-link-label {
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0;
+}
+/* Mobile: icon-only strips STAY one row (4 icons fit even at 320px: 4 x 80px).
+   The old rule forced #about/#popup grids to 3 cols, which wrapped a 4-icon
+   row into 3+1 — that lopsided row is part of the "weird" look. */
+@media (max-width: 639px) {
+  #about .grid:has(> a.contact-link.is-icon-only),
+  #popup .grid:has(> a.contact-link.is-icon-only) { grid-template-columns: none !important; }
+  #about .grid:has(> a.contact-link.is-icon-only) > a,
+  #popup .grid:has(> a.contact-link.is-icon-only) > a { min-height: 48px; height: 48px; }
+  .contact-link.is-both .contact-link-label { display: none; } /* tiny screens: both -> icons */
+}
+@media (max-width: 380px) {
+  /* Word strips (5 labels) still wrap to 2 cols on a very small phone. */
+  #about .grid:has(> a.contact-link.is-words),
+  #popup .grid:has(> a.contact-link.is-words) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+
+/* ============ MOBILE (<=639px) — phone-first fixes, appended last so they win ============ */
+@media (max-width: 639px) {
+  /* Never let anything push the page sideways: the #1 cause of the "warped" look. */
+  html, body { overflow-x: hidden; }
+  *, *::before, *::after { min-width: 0; }
+  /* Tighter side padding on a phone: 24px each side was eating 1/6 of a 320px screen. */
+  header > div, footer > div, section > div { padding-left: 16px !important; padding-right: 16px !important; }
+  section > div { padding-top: 32px !important; padding-bottom: 32px !important; }
+  /* HEADER: brand + nav + toggle cannot fit one 360px row (brand ~150 + nav ~180 + toggle 76).
+     Two rows instead: brand + toggle on row 1, nav full-width on row 2. No squeeze, no wrap. */
+  header > div { flex-wrap: wrap; row-gap: 0; padding-top: 12px !important; padding-bottom: 0 !important; }
+  header > div > a { flex: 1 1 auto; }
+  header > div > a span:last-child { letter-spacing: .22em; }
+  header > div > div { order: 3; flex: 1 1 100%; justify-content: space-between; gap: 0; margin-top: 10px; padding: 4px 0; border-top: var(--line-width) var(--line-style) var(--line); }
+  header nav { flex: 1 1 auto; justify-content: space-between; gap: 0; }
+  header nav a { flex: 1 1 0; text-align: center; padding: 10px 2px; font-size: 14px; }
+  /* Toggle: icon only on a phone — the "Dark" word was 76px wide for no reason. */
+  #theme-toggle { min-width: 0; width: 40px; height: 40px; padding: 0; }
+  #theme-toggle .toggle-label { display: none; }
+  /* HERO: shorter on a phone, tagline never forces a horizontal scroll. */
+  #cover-wrap { height: 200px !important; }
+  #hero-tagline { font-size: 15px; line-height: 1.5; }
+  /* FILTERS: pills scroll sideways in one row (never wrap into a ragged block),
+     each at least 40px tall so a thumb can actually hit it. Search gets its own row. */
+  .filter-bar-wrap { flex-direction: column; align-items: stretch; }
+  .filter-bar { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px; }
+  .filter-bar::-webkit-scrollbar { display: none; }
+  .filter-btn { padding: 10px 14px !important; font-size: 12px; }
+  .search-wrap { width: 100% !important; flex-basis: auto !important; margin-left: 0; }
+  #strip-search { font-size: 16px; } /* 16px stops iOS zooming in on focus */
+  /* STRIPS: title wraps to 2 lines instead of truncating mid-word; footer is
+     tap + price only (duration already hid) with room to breathe. */
+  .strip { padding: 14px 12px !important; }
+  .strip h3 { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .strip-top { gap: 8px; }
+  .strip .cat-pill { font-size: 8px; padding: 2px 6px; }
+  .strip-foot { grid-template-columns: minmax(0, 1fr) auto !important; gap: 8px; }
+  .strip-foot .price-chip { min-width: 0; padding: 3px 0 3px 8px; }
+  .strip-list.is-cards { grid-template-columns: 1fr; }
+  /* POP-UP: title + price stack instead of squeezing each other; options wrap. */
+  #popup { align-items: flex-end; padding: 0; }
+  #popup-panel { width: 100% !important; max-width: 100% !important; max-height: 92vh; border-left: none; border-right: none; border-bottom: none; }
+  #popup-panel .p-4, #popup-panel .sm\:p-5 { padding: 16px !important; }
+  #popup-panel > div:last-child > div:first-child { flex-direction: column; align-items: flex-start; gap: 4px; }
+  #popup-title { font-size: var(--fs-popup-title); line-height: 1.25; }
+  #popup-options { flex-wrap: wrap; }
+  #popup-options .option-btn { flex: 1 1 30%; min-height: 40px; }
+  #popup-book { min-height: 48px; }
+  /* CONTACT + FOOTER: book button full-width thumb target; footer stacks. */
+  #contact a { width: 100%; min-height: 48px; }
+  footer > div { flex-direction: column; gap: 4px; text-align: center; }
+}
+
+/* PRICED OPTIONS + ADD-ONS (pop-up) */
+.option-btn .opt-price { font-size: 11px; color: var(--muted); font-weight: 400; }
+.option-btn.is-active .opt-price { color: var(--bg); opacity: .85; }
+#popup-addons { display: flex; flex-direction: column; gap: 0; border: var(--line-width) var(--line-style) var(--line); }
+.addon-row { display: grid; grid-template-columns: 20px minmax(0,1fr) auto; align-items: start; gap: 10px; padding: 11px 12px; cursor: pointer; min-height: 44px; }
+.addon-row + .addon-row { border-top: var(--line-width) var(--line-style) var(--line); }
+.addon-row:hover { background: var(--hover); }
+.addon-row input { position: absolute; opacity: 0; pointer-events: none; }
+.addon-box { width: 18px; height: 18px; margin-top: 1px; border: var(--line-width) var(--line-style) var(--line); background: var(--bg); display: grid; place-items: center; font-size: 13px; line-height: 1; color: var(--bg); flex: 0 0 auto; }
+.addon-row input:checked + .addon-box { background: var(--cat); border-color: var(--cat); }
+.addon-row input:checked + .addon-box::after { content: "✓"; }
+.addon-row input:focus-visible + .addon-box { outline: 2px solid var(--cat); outline-offset: 2px; }
+.addon-label { font-size: 14px; line-height: 1.4; min-width: 0; }
+.addon-desc { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.addon-price { font-size: 13px; white-space: nowrap; color: var(--muted); }
+#popup-total-row { font-variant-numeric: tabular-nums; }
+@media (max-width: 639px) { .addon-row { padding: 12px; } }
+/* DISCLAIMER (small print) + DOWNLOAD QUOTE button (pop-up) */
+.popup-disclaimer { font-size: var(--fs-small-print); line-height: 1.6; color: var(--muted); margin: 0; }
+.popup-quote-btn { font-size: var(--fs-button); margin-top: 16px; width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; border: var(--line-width) var(--line-style) var(--line); background: transparent; color: var(--fg); font-size: 13px; font-weight: 600; letter-spacing: .02em; cursor: pointer; transition: background .2s ease, color .2s ease; }
+.popup-quote-btn:hover { background: var(--hover); }
+.popup-quote-btn:focus-visible { outline: 2px solid var(--cat); outline-offset: 2px; }
+.popup-ref-row { margin-top: 12px; font-size: 12px; color: var(--muted); }
+.popup-ref-row #popup-ref { color: var(--fg); font-weight: 600; font-variant-numeric: tabular-nums; }
+/* APPOINTMENT SCHEDULER + HOW-BOOKING-WORKS (pop-up card) */
+.popup-schedule { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.popup-schedule-field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+.popup-schedule-field input, .popup-schedule-field select { min-height: 44px; padding: 10px 12px; border: var(--line-width) var(--line-style) var(--line); background: var(--bg); color: var(--fg); font: inherit; font-size: 14px; }
+.popup-schedule-field input:focus, .popup-schedule-field select:focus { outline: 2px solid var(--cat); outline-offset: 0; }
+.popup-appt-note { font-size: 11px; line-height: 1.5; color: var(--muted); margin: 6px 0 0; }
+.popup-howto { margin-top: 4px; border-top: var(--line-width) var(--line-style) var(--line); padding-top: 2px; }
+.popup-howto-list { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.6; }
+.popup-howto-list li + li { margin-top: 4px; }
+.popup-howto-note { font-size: 11px; line-height: 1.5; color: var(--muted); margin: 8px 0 0; }
+@media (max-width: 420px) { .popup-schedule { grid-template-columns: 1fr; } }
+
+/* ============ POP-UP CARD — fields that blend in + room to breathe ============ */
+/* WHY THE DATE/TIME FIELDS LOOKED WHITE: they are native browser controls.
+   Without color-scheme (added above) the browser paints them with its own
+   light face no matter what the page does. The select also drew the OS grey
+   button. Below, the fields use the site's own chip colour, the site's
+   text colour, and a custom chevron — so they read as part of the card. */
+.popup-schedule-field input, .popup-schedule-field select {
+  background: var(--chip);
+  color: var(--fg);
+  border: var(--line-width) var(--line-style) var(--line);
+  min-height: 48px;
+  padding: 12px 14px;
+  color-scheme: dark;
+}
+[data-theme="light"] .popup-schedule-field input, [data-theme="light"] .popup-schedule-field select { color-scheme: light; }
+.popup-schedule-field input::-webkit-datetime-edit, .popup-schedule-field input::-webkit-datetime-edit-fields-wrapper { color: var(--fg); }
+.popup-schedule-field input::-webkit-calendar-picker-indicator { cursor: pointer; opacity: .7; }
+:root .popup-schedule-field input::-webkit-calendar-picker-indicator { filter: invert(0.75) sepia(0.3) saturate(3) hue-rotate(-15deg); }
+[data-theme="light"] .popup-schedule-field input::-webkit-calendar-picker-indicator { filter: none; }
+.popup-schedule-field select {
+  appearance: none; -webkit-appearance: none;
+  padding-right: 38px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23B9A27A' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center;
+  cursor: pointer;
+}
+.popup-schedule-field select option { background: var(--bg); color: var(--fg); }
+.popup-schedule-field input::placeholder { color: var(--muted); }
+
+/* CARD RHYTHM — one consistent spacing language inside the pop-up, beating
+   the scattered Tailwind mt-4 / mt-5 utilities that made it feel cramped. */
+#popup-panel > div.p-4, #popup-panel > div.sm\:p-5 { padding: 28px !important; }
+#popup-panel #popup-title { line-height: 1.25; }
+#popup-panel #popup-desc { margin-top: 12px !important; line-height: 1.7 !important; }
+#popup-panel #popup-desc + p { margin-top: 10px !important; }
+#popup-panel #popup-options { margin-top: 20px !important; gap: 8px !important; padding: 6px !important; }
+#popup-panel #popup-options .option-btn { min-height: 46px; padding: 12px 10px; }
+#popup-panel h4 { margin: 28px 0 12px !important; }
+#popup-panel #popup-includes { display: flex; flex-direction: column; gap: 10px; }
+#popup-panel #popup-includes li { line-height: 1.6; }
+#popup-panel #popup-book { margin-top: 24px !important; min-height: 52px; }
+#popup-schedule-wrap { margin-top: 28px; }
+.popup-schedule { gap: 12px; }
+.popup-schedule-field { gap: 6px; }
+.popup-appt-note { margin-top: 10px; }
+#popup-addons-wrap { margin-top: 28px; }
+.addon-row { padding: 14px; gap: 12px; }
+.addon-label { line-height: 1.5; }
+.addon-desc { margin-top: 4px; line-height: 1.5; }
+#popup-total-row { margin-top: 28px !important; padding-top: 16px !important; }
+.popup-ref-row { margin-top: 14px; }
+.popup-disclaimer { line-height: 1.7 !important; }
+.popup-quote-btn { margin-top: 24px !important; min-height: 52px; }
+.popup-howto { margin-top: 28px !important; padding-top: 20px !important; }
+.popup-howto-list { line-height: 1.7 !important; }
+.popup-howto-list li + li { margin-top: 10px !important; }
+.popup-howto-note { margin-top: 12px !important; }
+@media (max-width: 639px) {
+  #popup-panel > div.p-4, #popup-panel > div.sm\:p-5 { padding: 20px !important; }
+  #popup-panel h4 { margin: 22px 0 10px !important; }
+  #popup-schedule-wrap, #popup-addons-wrap, #popup-total-row, .popup-howto { margin-top: 22px !important; }
+  .popup-schedule { grid-template-columns: 1fr; }
+}
+
+/* FONT SIZES — every size comes from config fontSizes / textSizes. */
+#hero-tagline { font-size: var(--fs-hero); }
+#popup-desc { font-size: var(--fs-popup-text); line-height: 1.7; }
+#popup-duration { font-size: var(--fs-card-meta); }
+#popup-includes { font-size: var(--fs-popup-text); }
+#popup-book { font-size: var(--fs-button); }
+#cards h2, #contact h2, #about h2 { font-size: var(--fs-section-title); }
+#contact p, #about p { font-size: var(--fs-body); }
+header .font-serif { font-size: var(--fs-brand); }
+.addon-label { font-size: var(--fs-popup-text); }
+.addon-desc { font-size: var(--fs-small-print); }
+.addon-price { font-size: var(--fs-popup-text); }

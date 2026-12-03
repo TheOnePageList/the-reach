@@ -1,0 +1,9 @@
+<section id="hero" class="relative z-10"><div class="mx-auto w-full max-w-[760px] px-6 sm:px-8 py-10 sm:py-14">
+    <div id="cover-wrap" class="group relative w-full overflow-hidden border border-[var(--line)] bg-[var(--chip)]" role="region" aria-roledescription="carousel" aria-label="Featured work">
+      {{heroSlides}}<div class="absolute inset-0 bg-black/10 pointer-events-none"></div>
+      <button id="prev-slide" aria-label="Previous slide" class="group/prev absolute left-0 top-0 bottom-0 w-[18%] z-20 flex items-center justify-start pl-4 cursor-pointer bg-gradient-to-r from-black/0 to-transparent hover:from-black/20 transition-all duration-500"><span class="block h-[1px] w-5 bg-white/0 group-hover/prev:bg-white/60 transition-all duration-500"></span></button>
+      <button id="next-slide" aria-label="Next slide" class="group/next absolute right-0 top-0 bottom-0 w-[18%] z-20 flex items-center justify-end pr-4 cursor-pointer bg-gradient-to-l from-black/0 to-transparent hover:from-black/20 transition-all duration-500"><span class="block h-[1px] w-5 bg-white/0 group-hover/next:bg-white/60 transition-all duration-500"></span></button>
+      <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2 z-10">{{heroDots}}</div>
+    </div>
+    <div class="mt-4 flex flex-col items-start sm:items-center text-left sm:text-center"><p id="hero-tagline" aria-live="polite" class="text-[var(--muted)] text-lg max-w-xl leading-relaxed">{{brand.tagline}}</p><div class="mt-3 flex items-center gap-1.5 text-[10px] tracking-[0.14em] uppercase text-[var(--muted)]/60"><span class="h-1 w-1 bg-[var(--muted)]/40"></span><span>{{brand.location}}</span></div></div>
+  </div></section>

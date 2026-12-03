@@ -1,0 +1,426 @@
+{
+  "brand": {
+    "name": "The Reach",
+    "nameUpper": "THE REACH",
+    "monogram": "R",
+    "subtitle": "CAPE TOWN",
+    "tagline": "Short tagline or introduction goes here. Keep it concise and impactful.",
+    "location": "Cape Town, South Africa",
+    "footerLine": "Built with care",
+    "year": 2026
+  },
+  "meta": {
+    "title": "The Reach — Nails, Hair, Make-up & Lashes",
+    "description": "Nails, hair, make-up and lashes in Cape Town. Book on WhatsApp."
+  },
+  "theme": {
+    "accentDark": "#B9A27A",
+    "accentLight": "#7A6238",
+    "defaultMode": "dark"
+  },
+  "links": {
+    "instagram": "https://www.instagram.com/beautynails",
+    "facebook": "https://www.facebook.com/YOUR-FACEBOOK-PAGE",
+    "whatsappNumber": "27658812914",
+    "whatsappGreeting": "Hi Beautifully Bliss! I want to book an appointment.",
+    "priceList": "https://drive.google.com/file/d/YOUR-PRICE-LIST-PDF-ID/view?usp=sharing",
+    "gallery": "https://drive.google.com/drive/folders/YOUR-GALLERY-FOLDER-ID/view?usp=sharing"
+  },
+  "contact": {
+    "heading": "Book an appointment",
+    "text": "Send a message on WhatsApp with the service you want and we will confirm a time.",
+    "hours": "",
+    "address": ""
+  },
+  "sections": {
+    "servicesTitle": "Price List"
+  },
+  "hero": {
+    "taglines": [
+      "Short tagline or introduction goes here. Keep it concise and impactful.",
+      "Designing thoughtful digital experiences.",
+      "Focused on clarity, craft, and detail.",
+      "Building products that feel effortless.",
+      "Available for new projects — let's talk."
+    ],
+    "slides": [
+      {
+        "image": "image1.jpg",
+        "alt": "Close-up of metallic burgundy and gold chrome nails"
+      },
+      {
+        "image": "image2.jpg",
+        "alt": "Hair install with soft curls and sleek styling"
+      },
+      {
+        "image": "image3.jpg",
+        "alt": "Soft glam make-up with glowing skin"
+      },
+      {
+        "image": "image4.jpg",
+        "alt": "Classic lash extensions, light and fluffy"
+      },
+      {
+        "image": "image5.jpg",
+        "alt": "Chrome French nails with gold flakes and 3D art"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "key": "hair",
+      "label": "Hair"
+    },
+    {
+      "key": "nails",
+      "label": "Nails"
+    },
+    {
+      "key": "makeup",
+      "label": "Make-up"
+    },
+    {
+      "key": "lashes",
+      "label": "Lashes"
+    }
+  ],
+  "services": [
+    {
+      "title": "Box Braids Hair Piece",
+      "category": "hair",
+      "price": "439.99",
+      "duration": "± 3 hours",
+      "image": "image2.jpg",
+      "desc": "Soft synthetic hair with natural glow.",
+      "options": [
+        "Install",
+        "Braids",
+        "Styling"
+      ],
+      "includes": [
+        "Consultation",
+        "Wash & prep",
+        "Braids / protective style",
+        "Finish & aftercare tips"
+      ],
+      "wa": "Hi! I want to book Box Braids Hair Piece.",
+      "priceType": "fixed",
+      "disclaimer": "Please arrive with clean, detangled hair. The synthetic hair piece is included in the price. Allow the full ±3 hours — rushing a set affects how long it lasts."
+    },
+    {
+      "title": "Glam Metallic Nails",
+      "category": "nails",
+      "price": "400",
+      "duration": "± 2 hours",
+      "image": "image1.jpg",
+      "desc": "Burgundy, gold chrome & rose gold. Long, short, or 3D art — your set, your way.",
+      "options": [
+        {
+          "label": "Short",
+          "price": 400
+        },
+        {
+          "label": "Long",
+          "price": 500
+        },
+        {
+          "label": "3D Art",
+          "price": 550
+        }
+      ],
+      "includes": [
+        "Soak-off & prep",
+        "Shape & cuticle care",
+        "Chrome / metallic finish",
+        "Top coat & cuticle oil"
+      ],
+      "wa": "Hi! I want to book Glam Metallic Nails.",
+      "priceType": "fixed",
+      "disclaimer": "Please remove old enhancements before your appointment. Nails must be healthy and free of infection — we cannot work over damaged or lifting nails."
+    },
+    {
+      "title": "Installs & Styling",
+      "category": "hair",
+      "price": "—",
+      "duration": "± 2–3 hours",
+      "image": "image2.jpg",
+      "desc": "Sleek installs, soft curls & braids. Clean, neat, and made to last.",
+      "options": [
+        "Install",
+        "Braids",
+        "Styling"
+      ],
+      "includes": [
+        "Consultation",
+        "Wash & prep",
+        "Install / styling",
+        "Finish & aftercare tips"
+      ],
+      "wa": "Hi! I want to book Hair.",
+      "priceType": "fixed",
+      "disclaimer": "Final price is confirmed after consultation and depends on hair length and density. Bring your own bundles, or ask us about sourcing them."
+    },
+    {
+      "title": "Soft Glam Make-up",
+      "category": "makeup",
+      "price": "—",
+      "duration": "± 1 hour",
+      "image": "image3.jpg",
+      "desc": "Soft glam for every day, full glam for the night. Skin first, always.",
+      "options": [
+        "Soft Glam",
+        "Full Glam"
+      ],
+      "includes": [
+        "Skin prep",
+        "Soft glam / full glam",
+        "Strip lashes (optional)",
+        "Setting & touch-up tips"
+      ],
+      "wa": "Hi! I want to book Make-up.",
+      "priceType": "fixed",
+      "disclaimer": "Please arrive with a clean, moisturised face and no foundation on. Strip lashes are included if you want them."
+    },
+    {
+      "title": "Lash Extensions",
+      "category": "lashes",
+      "price": "400",
+      "duration": "± 1.5 hours",
+      "image": "image4.jpg",
+      "desc": "Classic, hybrid & volume. Light, fluffy, and easy to wear.",
+      "options": [
+        {
+          "label": "Classic",
+          "price": 400
+        },
+        {
+          "label": "Hybrid",
+          "price": 450
+        },
+        {
+          "label": "Volume",
+          "price": 550
+        }
+      ],
+      "includes": [
+        "Consultation",
+        "Classic / hybrid / volume",
+        "Lightweight lashes",
+        "Aftercare tips"
+      ],
+      "wa": "Hi! I want to book Lashes.",
+      "priceType": "fixed",
+      "disclaimer": "Please arrive with clean, make-up free lashes — no waterproof mascara for 24 hours before. We cannot lash over an eye infection or recent lash lift."
+    },
+    {
+      "title": "Chrome French & 3D Art",
+      "category": "nails",
+      "price": "400",
+      "duration": "± 2 hours",
+      "image": "image5.jpg",
+      "desc": "Sharp chrome French tips, gold flakes & 3D details. The statement set.",
+      "options": [
+        "Short",
+        "Long",
+        "3D Art"
+      ],
+      "includes": [
+        "Soak-off & prep",
+        "Shape & cuticle care",
+        "Chrome French / 3D art",
+        "Top coat & cuticle oil"
+      ],
+      "wa": "Hi! I want to book Chrome French Nails.",
+      "priceType": "fixed",
+      "disclaimer": "Please remove old enhancements before your appointment. 3D art is hand-made per set, so allow the full ±2 hours."
+    },
+    {
+      "title": "Braids & Protective Styles",
+      "category": "hair",
+      "price": "—",
+      "duration": "± 3 hours",
+      "image": "image1.jpg",
+      "desc": "Neat braids & protective styles that last — gentle on your hair, big on the look.",
+      "options": [
+        "Install",
+        "Braids",
+        "Styling"
+      ],
+      "includes": [
+        "Consultation",
+        "Wash & prep",
+        "Braids / protective style",
+        "Finish & aftercare tips"
+      ],
+      "wa": "Hi! I want to book Braids.",
+      "priceType": "fixed",
+      "disclaimer": "Please arrive with clean, detangled hair. Hair extensions are not included unless stated — bring your own or ask us before you book."
+    }
+  ],
+  "pricing": {
+    "currencySymbol": "R",
+    "currencyCode": "ZAR",
+    "priceNote": ""
+  },
+  "booking": {
+    "depositAmount": "",
+    "depositNote": ""
+  },
+  "contactLinks": {
+    "style": "words",
+    "links": [
+      {
+        "id": "whatsapp",
+        "enabled": true
+      },
+      {
+        "id": "instagram",
+        "enabled": true
+      },
+      {
+        "id": "facebook",
+        "enabled": true
+      },
+      {
+        "id": "pricelist",
+        "enabled": true
+      },
+      {
+        "id": "gallery",
+        "enabled": true
+      },
+      {
+        "id": "tiktok",
+        "enabled": false
+      },
+      {
+        "id": "phone",
+        "enabled": false
+      },
+      {
+        "id": "email",
+        "enabled": false
+      },
+      {
+        "id": "location",
+        "enabled": false
+      },
+      {
+        "id": "website",
+        "enabled": false
+      }
+    ]
+  },
+  "addons": [
+    {
+      "id": "video-call",
+      "label": "Live video consultation",
+      "price": 150,
+      "desc": "15 min video call to plan your look before you book"
+    },
+    {
+      "id": "extra-class",
+      "label": "Extra class — 1-on-1 tutorial",
+      "price": 250,
+      "desc": "45 min, after your appointment — learn the technique yourself"
+    },
+    {
+      "id": "aftercare-kit",
+      "label": "Aftercare kit",
+      "price": 120,
+      "desc": "Take-home kit for your nails / lashes / hair"
+    }
+  ],
+  "disclaimer": "A deposit may be required to secure your booking. Please arrive 10 minutes early and let us know about any allergies before your appointment.",
+  "banking": {
+    "enabled": false,
+    "bankName": "",
+    "accountName": "",
+    "payshapNumber": "",
+    "accountNumber": "",
+    "branchCode": "",
+    "promo": "Pay in seconds with PayShap — no waiting, no delays. Your booking is secured the moment your payment lands."
+  },
+  "design": {
+    "headingFont": "Marcellus",
+    "bodyFont": "Jost"
+  },
+  "fontLibrary": {
+    "headings": [
+      "Marcellus",
+      "Playfair Display",
+      "Cormorant Garamond",
+      "Cinzel",
+      "Italiana",
+      "Libre Baskerville",
+      "DM Serif Display",
+      "Fraunces",
+      "Tenor Sans",
+      "Prata",
+      "Abril Fatface",
+      "Bodoni Moda",
+      "Great Vibes"
+    ],
+    "body": [
+      "Jost",
+      "Inter",
+      "Montserrat",
+      "Poppins",
+      "Lora",
+      "Manrope",
+      "Outfit",
+      "Work Sans",
+      "Nunito Sans",
+      "Karla",
+      "DM Sans",
+      "Source Sans 3"
+    ],
+    "pairings": [
+      {
+        "name": "Current — Classic",
+        "heading": "Marcellus",
+        "body": "Jost"
+      },
+      {
+        "name": "Luxe — soft serif",
+        "heading": "Cormorant Garamond",
+        "body": "Jost"
+      },
+      {
+        "name": "Editorial — high fashion",
+        "heading": "Bodoni Moda",
+        "body": "Manrope"
+      },
+      {
+        "name": "Modern — characterful",
+        "heading": "Fraunces",
+        "body": "Work Sans"
+      },
+      {
+        "name": "Bold — statement",
+        "heading": "Abril Fatface",
+        "body": "Inter"
+      },
+      {
+        "name": "Minimal — clean",
+        "heading": "Tenor Sans",
+        "body": "Outfit"
+      }
+    ],
+    "note": "To change fonts, set design.headingFont and design.bodyFont to any names above — or any other Google Fonts name. Old short names (Playfair, Cormorant) still work."
+  },
+  "fontSizes": {
+    "brand": 20,
+    "hero": 28,
+    "sectionTitle": 22,
+    "cardTitle": 16,
+    "cardText": 13,
+    "cardMeta": 12,
+    "popupTitle": 24,
+    "popupText": 14,
+    "button": 14,
+    "smallPrint": 11,
+    "body": 14
+  },
+  "textSizes": {}
+}
